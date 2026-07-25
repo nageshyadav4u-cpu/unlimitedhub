@@ -37,12 +37,10 @@
         }
 
         @media (min-width: 850px) {
-            body {
-                padding-bottom: 30px;
-            }
+            body { padding-bottom: 30px; }
         }
 
-        /* --- Header --- */
+        /* --- Responsive Header --- */
         header {
             background-color: #000;
             padding: 10px 16px;
@@ -127,9 +125,7 @@
             gap: 6px;
         }
 
-        .desktop-nav-link:hover {
-            color: var(--primary-blue);
-        }
+        .desktop-nav-link:hover { color: var(--primary-blue); }
 
         .icon-btn {
             background: none;
@@ -145,7 +141,7 @@
             cursor: pointer;
         }
 
-        /* 3-Lines Menu Button */
+        /* 3-Lines Menu Button (Desktop & Mobile) */
         .user-menu-btn {
             background: #222;
             border: 1px solid var(--card-border);
@@ -169,8 +165,7 @@
 
         .cart-badge {
             position: absolute;
-            top: 0px;
-            right: 0px;
+            top: 0px; right: 0px;
             background-color: var(--theme-pink);
             color: white;
             font-size: 0.62rem;
@@ -208,7 +203,7 @@
             opacity: 1;
         }
 
-        /* --- Drawer Menu --- */
+        /* --- Slide-Out Menu Drawer --- */
         .drawer-overlay {
             position: fixed;
             top: 0; left: 0;
@@ -279,15 +274,8 @@
             transition: background 0.2s;
         }
 
-        .drawer-item:hover {
-            background-color: #262626;
-        }
-
-        .drawer-item i {
-            width: 22px;
-            color: var(--primary-orange);
-            font-size: 1rem;
-        }
+        .drawer-item:hover { background-color: #262626; }
+        .drawer-item i { width: 22px; color: var(--primary-orange); font-size: 1rem; }
 
         /* --- Search & Category Bars --- */
         .search-container {
@@ -337,7 +325,6 @@
             color: var(--text-sub); padding: 6px 16px; border-radius: 20px;
             font-size: 0.78rem; white-space: nowrap; cursor: pointer;
             height: 34px; display: flex; align-items: center;
-            transition: background 0.2s;
         }
 
         .cat-chip.active { background-color: var(--theme-pink); color: white; border-color: var(--theme-pink); font-weight: bold; }
@@ -371,11 +358,7 @@
             padding: 12px 16px; border-bottom: 1px solid var(--card-border); display: none;
         }
 
-        .tracker-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
+        .tracker-container { max-width: 1200px; margin: 0 auto; }
         .progress-bar { width: 100%; height: 8px; background-color: #2A2A2A; border-radius: 4px; overflow: hidden; }
         .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary-blue), var(--accent-gold)); transition: width 0.3s ease; }
 
@@ -392,17 +375,11 @@
         }
 
         @media (min-width: 600px) {
-            .product-grid-responsive {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 16px;
-            }
+            .product-grid-responsive { grid-template-columns: repeat(3, 1fr); gap: 16px; }
         }
 
         @media (min-width: 900px) {
-            .product-grid-responsive {
-                grid-template-columns: repeat(4, 1fr);
-                gap: 20px;
-            }
+            .product-grid-responsive { grid-template-columns: repeat(4, 1fr); gap: 20px; }
         }
 
         .shop-card {
@@ -456,11 +433,7 @@
             line-height: 1.25;
         }
 
-        .category-badge {
-            font-size: 0.68rem;
-            color: var(--primary-blue);
-            font-weight: 600;
-        }
+        .category-badge { font-size: 0.68rem; color: var(--primary-blue); font-weight: 600; }
 
         .btn-theme-add {
             background-color: var(--theme-pink);
@@ -476,11 +449,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.2s;
-        }
-
-        .btn-theme-add:hover {
-            opacity: 0.9;
         }
 
         .card-box {
@@ -523,7 +491,7 @@
             padding: 24px 20px;
             max-height: 85vh;
             overflow-y: auto;
-            margin: 20px auto 0 auto; /* Margin top to align nicely below header */
+            margin: 20px auto 0 auto; /* Aligns smoothly in top-middle area */
             box-shadow: 0 10px 30px rgba(0,0,0,0.9);
             animation: modalSlideDown 0.25s ease-out;
         }
@@ -534,10 +502,7 @@
         }
 
         @media (min-width: 768px) {
-            .modal-card {
-                margin-top: 40px; /* Centered in top-middle area on desktop */
-                padding: 26px;
-            }
+            .modal-card { margin-top: 40px; padding: 26px; }
         }
 
         .form-group { margin-bottom: 14px; }
@@ -549,13 +514,10 @@
             padding: 10px 12px; color: white; font-size: 0.9rem; height: 44px;
         }
 
-        /* --- Policy Tabs Styling --- */
+        /* Policy Tabs */
         .policy-tabs {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 10px;
-            margin-bottom: 14px;
+            display: flex; gap: 8px; overflow-x: auto;
+            padding-bottom: 10px; margin-bottom: 14px;
             border-bottom: 1px solid var(--card-border);
             scrollbar-width: none;
         }
@@ -563,41 +525,20 @@
         .policy-tabs::-webkit-scrollbar { display: none; }
 
         .policy-btn {
-            background: #121212;
-            border: 1px solid var(--card-border);
-            color: var(--text-sub);
-            padding: 6px 14px;
-            border-radius: 16px;
-            font-size: 0.75rem;
-            white-space: nowrap;
-            cursor: pointer;
+            background: #121212; border: 1px solid var(--card-border);
+            color: var(--text-sub); padding: 6px 14px; border-radius: 16px;
+            font-size: 0.75rem; white-space: nowrap; cursor: pointer;
         }
 
         .policy-btn.active {
-            background: var(--theme-pink);
-            color: white;
-            border-color: var(--theme-pink);
-            font-weight: bold;
+            background: var(--theme-pink); color: white;
+            border-color: var(--theme-pink); font-weight: bold;
         }
 
-        .policy-text-content {
-            font-size: 0.82rem;
-            line-height: 1.6;
-            color: var(--text-sub);
-        }
+        .policy-text-content { font-size: 0.82rem; line-height: 1.6; color: var(--text-sub); }
+        .policy-text-content h4 { color: white; font-size: 0.95rem; margin: 12px 0 6px 0; }
+        .policy-text-content ul { padding-left: 20px; margin-bottom: 10px; }
 
-        .policy-text-content h4 {
-            color: white;
-            font-size: 0.95rem;
-            margin: 12px 0 6px 0;
-        }
-
-        .policy-text-content ul {
-            padding-left: 20px;
-            margin-bottom: 10px;
-        }
-
-        /* --- Desktop Navigation Breakpoint --- */
         @media (min-width: 850px) {
             .desktop-search-wrapper { display: flex; }
             .desktop-nav-links { display: flex; }
@@ -605,7 +546,6 @@
             .bottom-nav { display: none !important; }
         }
 
-        /* --- Bottom Mobile Nav --- */
         .bottom-nav {
             position: fixed; bottom: 0; left: 0; width: 100%;
             background-color: #000; border-top: 1px solid var(--card-border);
@@ -614,12 +554,10 @@
         }
 
         .nav-btn {
-            background: none; border: none;
-            color: var(--text-sub);
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            gap: 2px; font-size: 0.72rem; font-weight: 700;
-            cursor: pointer; width: 50%;
+            background: none; border: none; color: var(--text-sub);
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; gap: 2px; font-size: 0.72rem;
+            font-weight: 700; cursor: pointer; width: 50%;
         }
 
         .nav-btn i { font-size: 1.2rem; }
@@ -629,36 +567,31 @@
 </head>
 <body>
 
-    <!-- Toast Notification Popup -->
     <div class="toast-popup" id="toast-popup"></div>
 
-    <!-- Header Bar -->
     <header>
         <div class="header-container">
             <div class="brand-title" onclick="switchMode('shop')">
                 <span class="blue">UNLIMITED</span>&nbsp;<span class="orange">HUB</span>
             </div>
 
-            <!-- Desktop Search Bar -->
             <div class="desktop-search-wrapper">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input type="text" class="desktop-search-input" placeholder="Search Kids Wear, Kurtis, Shoes, Gadgets...">
             </div>
 
-            <!-- Header Menu Items & 3-Line Menu -->
             <div class="header-icons">
                 <div class="desktop-nav-links">
                     <span class="desktop-nav-link" onclick="switchMode('shop')"><i class="fa-solid fa-store"></i> Shop</span>
                     <span class="desktop-nav-link" onclick="switchMode('earn')"><i class="fa-solid fa-sack-dollar"></i> Earn Money</span>
                 </div>
 
-                <!-- Shopping Bag Button -->
                 <button class="icon-btn" onclick="toggleCartView()">
                     <i class="fa-solid fa-bag-shopping"></i>
                     <span class="cart-badge" id="cart-badge">0</span>
                 </button>
 
-                <!-- 3 Lines Menu Button (Desktop & Mobile) -->
+                <!-- 3 Lines Hamburger Menu Button -->
                 <button class="user-menu-btn" onclick="openDrawer()">
                     <i class="fa-solid fa-bars"></i> Menu
                 </button>
@@ -680,7 +613,7 @@
             <button style="background:none; border:none; color:white; font-size:1.4rem; cursor:pointer;" onclick="closeDrawer()">&times;</button>
         </div>
         <ul class="drawer-list">
-            <li class="drawer-item" onclick="openSection('wallet')"><i class="fa-solid fa-wallet"></i> Wallet & Withdrawal</li>
+            <li class="drawer-item" onclick="openWithdrawModal()"><i class="fa-solid fa-wallet"></i> Wallet & Withdrawal</li>
             <li class="drawer-item" onclick="openSection('orders')"><i class="fa-solid fa-box-archive"></i> My Orders</li>
             <li class="drawer-item" onclick="openSection('wishlist')"><i class="fa-solid fa-heart"></i> Wishlist</li>
             <li class="drawer-item" onclick="openSection('address')"><i class="fa-solid fa-location-dot"></i> Saved Addresses</li>
@@ -692,7 +625,6 @@
         </ul>
     </div>
 
-    <!-- Mobile Standalone Search Bar -->
     <div class="search-container">
         <div class="search-wrapper">
             <i class="fa-solid fa-magnifying-glass search-icon"></i>
@@ -700,19 +632,16 @@
         </div>
     </div>
 
-    <!-- Category Navigation -->
     <div class="category-bar-wrapper">
         <div class="category-scroll" id="cat-scroll-bar">
             <div class="cat-chip active" onclick="selectCategory('ALL', this)">All Categories</div>
         </div>
     </div>
 
-    <!-- Subcategory Navigation -->
     <div class="sub-cat-bar-wrapper" id="subcat-wrapper" style="display:none;">
         <div class="sub-cat-scroll" id="subcat-scroll-bar"></div>
     </div>
 
-    <!-- Invest Tracker Bar -->
     <div class="invest-tracker" id="invest-tracker">
         <div class="tracker-container">
             <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:6px;">
@@ -723,46 +652,22 @@
         </div>
     </div>
 
-    <!-- Main Views Container -->
     <div class="container">
-
-        <!-- 1. SHOP MODE -->
         <div id="view-shop" class="view-section active">
             <div class="product-grid-responsive" id="main-product-grid"></div>
         </div>
 
-        <!-- 2. EARN MONEY MODE -->
         <div id="view-earn" class="view-section">
             <div class="wallet-card">
                 <div style="font-size:0.8rem; color:var(--text-sub);">Investor Wallet Commission</div>
                 <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-green); margin:4px 0;" id="earn-wallet-balance">₹0.00</div>
-                <button class="btn-theme-add" style="background:var(--primary-blue); margin-top:8px; max-width:260px;" onclick="openSection('wallet')">
+                <button class="btn-theme-add" style="background:var(--primary-blue); margin-top:8px; max-width:260px;" onclick="openWithdrawModal()">
                     <i class="fa-solid fa-wallet"></i> Manage Wallet & Withdraw
                 </button>
             </div>
             <div class="product-grid-responsive" id="earn-product-grid"></div>
         </div>
 
-        <!-- 3. WALLET & WITHDRAWAL SECTION -->
-        <div id="view-wallet" class="view-section">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <span style="font-size:1.1rem; font-weight:700;">Wallet & Earnings</span>
-                <button style="background:none; border:none; color:var(--theme-pink); font-weight:bold; cursor:pointer;" onclick="switchMode('shop')">Close</button>
-            </div>
-
-            <div class="wallet-card">
-                <span style="font-size:0.8rem; color:var(--text-sub);">Available Balance</span>
-                <div style="font-size: 2rem; font-weight: 800; color: var(--accent-green); margin: 6px 0;" id="user-wallet-display">₹0.00</div>
-                <p style="font-size:0.75rem; color:var(--accent-gold); margin-bottom:14px;">
-                    <i class="fa-solid fa-shield-halved"></i> Withdrawals credited within 24 hours.
-                </p>
-                <button class="btn-theme-add" style="background:var(--accent-green); max-width:280px;" onclick="openWithdrawModal()">
-                    <i class="fa-solid fa-building-columns"></i> Withdraw to Bank Account
-                </button>
-            </div>
-        </div>
-
-        <!-- USER SECTIONS -->
         <div id="view-profile" class="view-section">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
                 <span style="font-size:1.1rem; font-weight:700;">Personal Information</span>
@@ -838,7 +743,6 @@
                 <button class="btn-theme-add" onclick="processCheckout()">Checkout Now</button>
             </div>
         </div>
-
     </div>
 
     <!-- PLATFORM POLICIES MODAL (Opens Top-Middle of Screen) -->
@@ -857,9 +761,7 @@
                 <button class="policy-btn" onclick="switchPolicyTab('seller', this)">Seller</button>
             </div>
 
-            <div class="policy-text-content" id="policy-body">
-                <!-- Dynamic text content -->
-            </div>
+            <div class="policy-text-content" id="policy-body"></div>
         </div>
     </div>
 
@@ -870,12 +772,16 @@
                 <span style="font-weight:800; color:var(--accent-green); font-size:1rem;">Withdraw to Bank Account</span>
                 <button style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;" onclick="closeModal('withdraw-modal')">&times;</button>
             </div>
+            <div style="background:#121212; padding:10px; border-radius:8px; margin-bottom:12px;">
+                <span style="font-size:0.75rem; color:var(--text-sub);">Available Wallet Balance:</span>
+                <div style="font-size:1.3rem; font-weight:800; color:var(--accent-green);" id="modal-wallet-balance">₹0.00</div>
+            </div>
             <div class="form-group"><label>Withdrawal Amount (₹) <span class="req">*</span></label><input type="number" class="form-control" id="wdraw-amount" placeholder="e.g. 500"></div>
             <div class="form-group"><label>Account Holder Name <span class="req">*</span></label><input type="text" class="form-control" id="wdraw-name"></div>
             <div class="form-group"><label>Bank Name <span class="req">*</span></label><input type="text" class="form-control" id="wdraw-bank"></div>
             <div class="form-group"><label>Account Number <span class="req">*</span></label><input type="text" class="form-control" id="wdraw-acc"></div>
             <div class="form-group"><label>IFSC Code <span class="req">*</span></label><input type="text" class="form-control" id="wdraw-ifsc"></div>
-            <button class="btn-theme-add" style="background:var(--accent-green);" onclick="submitWithdrawal()">Request Payout</button>
+            <button class="btn-theme-add" style="background:var(--accent-green);" onclick="submitWithdrawal()">Request 24h Payout</button>
         </div>
     </div>
 
@@ -933,7 +839,7 @@
         </div>
     </div>
 
-    <!-- Bottom Mobile Nav -->
+    <!-- Mobile Bottom Navigation -->
     <nav class="bottom-nav">
         <button class="nav-btn shop-btn active" id="btn-nav-shop" onclick="switchMode('shop')">
             <i class="fa-solid fa-store"></i>
@@ -1289,6 +1195,7 @@
         function updateWalletUI() {
             document.getElementById('user-wallet-display').innerText = `₹${userWalletEarnings}.00`;
             document.getElementById('earn-wallet-balance').innerText = `₹${userWalletEarnings}.00`;
+            document.getElementById('modal-wallet-balance').innerText = `₹${userWalletEarnings}.00`;
         }
 
         function openWithdrawModal() {
@@ -1327,10 +1234,45 @@
             closeModal('supplier-request-modal');
         }
 
-        function openAuthModal() { closeDrawer(); document.getElementById('auth-modal-title').innerText = "Mobile Login"; document.getElementById('auth-step-phone').style.display = 'block'; document.getElementById('auth-step-otp').style.display = 'none'; document.getElementById('auth-step-register').style.display = 'none'; document.getElementById('auth-modal').style.display = 'flex'; }
-        function sendOTP() { const p = document.getElementById('login-phone-input').value.trim(); if(!p || p.length < 10) return showToast('Enter valid 10-digit mobile number'); tempPhoneInput = p.slice(-10); document.getElementById('otp-phone-display').innerText = "+91 " + tempPhoneInput; document.getElementById('auth-step-phone').style.display = 'none'; document.getElementById('auth-step-otp').style.display = 'block'; }
-        function verifyOTP() { const existing = registeredUsersDatabase.find(u => u.phone === tempPhoneInput); if(existing) { loginUser(existing); showToast(`Logged in as ${existing.name}`); closeModal('auth-modal'); } else { document.getElementById('auth-step-otp').style.display = 'none'; document.getElementById('auth-step-register').style.display = 'block'; } }
-        function completeRegistration() { const name = document.getElementById('reg-fullname').value, address = document.getElementById('reg-address').value; if(!name || !address) return showToast('Full Name and Delivery Address are mandatory'); const u = { phone: tempPhoneInput, name, address }; registeredUsersDatabase.push(u); loginUser(u); closeModal('auth-modal'); showToast(`Registration complete!`); }
+        function openAuthModal() { 
+            closeDrawer(); 
+            document.getElementById('auth-modal-title').innerText = "Mobile Login"; 
+            document.getElementById('auth-step-phone').style.display = 'block'; 
+            document.getElementById('auth-step-otp').style.display = 'none'; 
+            document.getElementById('auth-step-register').style.display = 'none'; 
+            document.getElementById('auth-modal').style.display = 'flex'; 
+        }
+
+        function sendOTP() { 
+            const p = document.getElementById('login-phone-input').value.trim(); 
+            if(!p || p.length < 10) return showToast('Enter valid 10-digit mobile number'); 
+            tempPhoneInput = p.slice(-10); 
+            document.getElementById('otp-phone-display').innerText = "+91 " + tempPhoneInput; 
+            document.getElementById('auth-step-phone').style.display = 'none'; 
+            document.getElementById('auth-step-otp').style.display = 'block'; 
+        }
+
+        function verifyOTP() { 
+            const existing = registeredUsersDatabase.find(u => u.phone === tempPhoneInput); 
+            if(existing) { 
+                loginUser(existing); 
+                showToast(`Logged in as ${existing.name}`); 
+                closeModal('auth-modal'); 
+            } else { 
+                document.getElementById('auth-step-otp').style.display = 'none'; 
+                document.getElementById('auth-step-register').style.display = 'block'; 
+            } 
+        }
+
+        function completeRegistration() { 
+            const name = document.getElementById('reg-fullname').value, address = document.getElementById('reg-address').value; 
+            if(!name || !address) return showToast('Full Name and Delivery Address are mandatory'); 
+            const u = { phone: tempPhoneInput, name, address }; 
+            registeredUsersDatabase.push(u); 
+            loginUser(u); 
+            closeModal('auth-modal'); 
+            showToast(`Registration complete!`); 
+        }
         
         function loginUser(u) {
             currentUser = u;
@@ -1415,7 +1357,7 @@
             document.getElementById('view-cart').classList.add('active');
         }
 
-        // Init Engine
+        // Init
         loadAllProducts();
         renderCategoryChips();
         renderRandomAllProducts();
