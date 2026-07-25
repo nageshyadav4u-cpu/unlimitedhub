@@ -36,7 +36,7 @@
             overflow-x: hidden;
         }
 
-        @media (min-width: 768px) {
+        @media (min-width: 850px) {
             body {
                 padding-bottom: 30px;
             }
@@ -83,7 +83,7 @@
         .desktop-search-wrapper {
             display: none;
             flex: 1;
-            max-width: 380px;
+            max-width: 420px;
             position: relative;
         }
 
@@ -108,25 +108,23 @@
             gap: 12px;
         }
 
-        /* Full Desktop Nav Bar Links */
+        /* Desktop Main Links */
         .desktop-nav-links {
             display: none;
             align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
+            gap: 16px;
         }
 
         .desktop-nav-link {
             color: var(--text-sub);
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             font-weight: 600;
             text-decoration: none;
             cursor: pointer;
             transition: color 0.2s;
             display: flex;
             align-items: center;
-            gap: 5px;
-            white-space: nowrap;
+            gap: 6px;
         }
 
         .desktop-nav-link:hover {
@@ -147,19 +145,26 @@
             cursor: pointer;
         }
 
+        /* 3-Lines Menu Button (Desktop & Mobile) */
         .user-menu-btn {
             background: #222;
             border: 1px solid var(--card-border);
             color: white;
-            padding: 6px 12px;
-            border-radius: 16px;
-            font-size: 0.8rem;
-            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 18px;
+            font-size: 0.85rem;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 6px;
-            min-height: 34px;
+            gap: 8px;
+            min-height: 36px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .user-menu-btn:hover {
+            background: #2A2A2A;
+            border-color: var(--primary-blue);
         }
 
         .cart-badge {
@@ -218,7 +223,7 @@
             position: fixed;
             top: 0; right: -85vw;
             width: 85vw;
-            max-width: 320px;
+            max-width: 340px;
             height: 100%;
             background-color: var(--card-bg);
             border-left: 1px solid var(--card-border);
@@ -271,6 +276,11 @@
             border-bottom: 1px solid #222;
             cursor: pointer;
             min-height: 48px;
+            transition: background 0.2s;
+        }
+
+        .drawer-item:hover {
+            background-color: #262626;
         }
 
         .drawer-item i {
@@ -585,7 +595,6 @@
             .desktop-nav-links { display: flex; }
             .search-container { display: none; }
             .bottom-nav { display: none !important; }
-            .user-menu-btn { display: none; }
         }
 
         /* --- Bottom Mobile Nav --- */
@@ -628,28 +637,20 @@
                 <input type="text" class="desktop-search-input" placeholder="Search Kids Wear, Kurtis, Shoes, Gadgets...">
             </div>
 
-            <!-- Desktop Header Menu Links -->
+            <!-- Header Menu Items & 3-Line Menu -->
             <div class="header-icons">
                 <div class="desktop-nav-links">
                     <span class="desktop-nav-link" onclick="switchMode('shop')"><i class="fa-solid fa-store"></i> Shop</span>
                     <span class="desktop-nav-link" onclick="switchMode('earn')"><i class="fa-solid fa-sack-dollar"></i> Earn Money</span>
-                    <span class="desktop-nav-link" onclick="openSection('wallet')"><i class="fa-solid fa-wallet"></i> Wallet</span>
-                    <span class="desktop-nav-link" onclick="openSection('orders')"><i class="fa-solid fa-box-archive"></i> Orders</span>
-                    <span class="desktop-nav-link" onclick="openSection('wishlist')"><i class="fa-solid fa-heart"></i> Wishlist</span>
-                    <span class="desktop-nav-link" onclick="openSection('address')"><i class="fa-solid fa-location-dot"></i> Addresses</span>
-                    <span class="desktop-nav-link" onclick="openSection('refer')"><i class="fa-solid fa-gift"></i> Refer & Earn</span>
-                    <span class="desktop-nav-link" onclick="openSupplierRequestModal()"><i class="fa-solid fa-store"></i> Supplier</span>
-                    <span class="desktop-nav-link" onclick="openPoliciesModal()"><i class="fa-solid fa-shield-halved"></i> Policies</span>
-                    <span class="desktop-nav-link" onclick="openSection('profile')" id="desktop-profile-link"><i class="fa-solid fa-user"></i> Account</span>
                 </div>
 
-                <!-- Cart Button -->
+                <!-- Shopping Bag Cart Button -->
                 <button class="icon-btn" onclick="toggleCartView()">
                     <i class="fa-solid fa-bag-shopping"></i>
                     <span class="cart-badge" id="cart-badge">0</span>
                 </button>
 
-                <!-- Mobile Drawer Toggle Button -->
+                <!-- 3 Lines Menu Button (Desktop & Mobile) -->
                 <button class="user-menu-btn" onclick="openDrawer()">
                     <i class="fa-solid fa-bars"></i> Menu
                 </button>
@@ -657,7 +658,7 @@
         </div>
     </header>
 
-    <!-- Slide-Out Menu Drawer (Mobile) -->
+    <!-- Slide-Out Menu Drawer (Includes all required desktop/mobile sections) -->
     <div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
     <div class="drawer-menu" id="drawer-menu">
         <div class="drawer-header">
@@ -671,19 +672,19 @@
             <button style="background:none; border:none; color:white; font-size:1.4rem; cursor:pointer;" onclick="closeDrawer()">&times;</button>
         </div>
         <ul class="drawer-list">
-            <li class="drawer-item" onclick="openSection('wallet')"><i class="fa-solid fa-wallet"></i> My Wallet & Withdrawal</li>
-            <li class="drawer-item" onclick="openSection('profile')"><i class="fa-solid fa-user"></i> Personal Information</li>
+            <li class="drawer-item" onclick="openSection('wallet')"><i class="fa-solid fa-wallet"></i> Wallet & Withdrawal</li>
             <li class="drawer-item" onclick="openSection('orders')"><i class="fa-solid fa-box-archive"></i> My Orders</li>
             <li class="drawer-item" onclick="openSection('wishlist')"><i class="fa-solid fa-heart"></i> Wishlist</li>
             <li class="drawer-item" onclick="openSection('address')"><i class="fa-solid fa-location-dot"></i> Saved Addresses</li>
             <li class="drawer-item" onclick="openSection('refer')"><i class="fa-solid fa-gift"></i> Refer & Earn</li>
             <li class="drawer-item" onclick="openSupplierRequestModal()"><i class="fa-solid fa-store"></i> Become a Supplier</li>
             <li class="drawer-item" onclick="openPoliciesModal()"><i class="fa-solid fa-shield-halved"></i> Platform Policies</li>
+            <li class="drawer-item" onclick="openSection('profile')"><i class="fa-solid fa-user"></i> Profile / Account</li>
             <li class="drawer-item" onclick="openAuthModal()" id="drawer-login-btn"><i class="fa-solid fa-right-to-bracket"></i> Login / Register</li>
         </ul>
     </div>
 
-    <!-- Mobile Search Bar -->
+    <!-- Mobile Standalone Search Bar -->
     <div class="search-container">
         <div class="search-wrapper">
             <i class="fa-solid fa-magnifying-glass search-icon"></i>
@@ -699,8 +700,8 @@
     </div>
 
     <!-- Subcategory Navigation -->
-    <div class="sub-cat-bar-wrapper">
-        <div class="sub-cat-scroll" id="subcat-scroll-bar" style="display:none;"></div>
+    <div class="sub-cat-bar-wrapper" id="subcat-wrapper" style="display:none;">
+        <div class="sub-cat-scroll" id="subcat-scroll-bar"></div>
     </div>
 
     <!-- Invest Tracker Bar -->
@@ -1065,16 +1066,16 @@
         function selectCategory(catName, chipElem) {
             document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
             chipElem.classList.add('active');
+            const subWrapper = document.getElementById('subcat-wrapper');
             const subBar = document.getElementById('subcat-scroll-bar');
 
             if(catName === 'ALL') {
-                subBar.parentElement.style.display = 'none';
+                subWrapper.style.display = 'none';
                 renderRandomAllProducts();
             } else {
                 const selectedCatObj = categoriesTaxonomy.find(c => c.name === catName);
                 if(selectedCatObj) {
-                    subBar.parentElement.style.display = 'block';
-                    subBar.style.display = 'flex';
+                    subWrapper.style.display = 'block';
                     subBar.innerHTML = `<div class="sub-chip active" onclick="filterBySubcategory('${catName}', 'ALL', this)">All ${catName}</div>`;
                     selectedCatObj.subcats.forEach(sub => {
                         subBar.innerHTML += `<div class="sub-chip" onclick="filterBySubcategory('${catName}', '${sub}', this)">${sub}</div>`;
@@ -1100,6 +1101,12 @@
         function renderShopGrid(itemsToRender = products) {
             const grid = document.getElementById('main-product-grid');
             grid.innerHTML = '';
+
+            if(!itemsToRender || itemsToRender.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:var(--text-sub); padding:40px 10px;">No products available in this category.</p>`;
+                return;
+            }
+
             itemsToRender.forEach(p => {
                 const card = document.createElement('div');
                 card.className = 'shop-card';
@@ -1158,7 +1165,7 @@
             });
 
             if (availableCount === 0) {
-                grid.innerHTML = `<p style="grid-column: span 4; text-align:center; color:var(--text-sub); padding:40px 10px;">No investment slots available right now.</p>`;
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:var(--text-sub); padding:40px 10px;">No investment slots available right now.</p>`;
             }
 
             updateInvestTracker();
@@ -1326,7 +1333,6 @@
             document.getElementById('address-display-title').innerText = u.name + "'s Address";
             document.getElementById('address-display-text').innerText = u.address;
             document.getElementById('drawer-login-btn').style.display = 'none';
-            document.getElementById('desktop-profile-link').innerHTML = `<i class="fa-solid fa-user-check"></i> ${u.name.split(' ')[0]}`;
         }
 
         function openDrawer() { document.getElementById('drawer-overlay').style.display = 'block'; document.getElementById('drawer-menu').classList.add('open'); }
