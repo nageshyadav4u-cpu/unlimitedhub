@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>UnlimitedHub - Marketplace & Reseller Platform</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0088FF;
+            --primary-orange: #FF5500;
+            --theme-pink: #9F2089;
+            --bg-dark: #121212;
+            --card-bg: #1E1E1E;
+            --card-border: #2C2C2C;
+            --text-main: #FFFFFF;
+            --text-sub: #AAAAAA;
+            --accent-green: #038D63;
+            --accent-gold: #FFD700;
+            --accent-red: #FF5252;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            padding-bottom: 75px;
+            overflow-x: hidden;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 30px;
+            }
+        }
+
+        /* --- Responsive Header --- */
+        header {
+            background-color: #000;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--card-border);
+            height: 60px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .brand-title span.blue { color: var(--primary-blue); }
+        .brand-title span.orange { color: var(--primary-orange); }
+
+        /* Desktop Search Bar */
+        .desktop-search-wrapper {
+            display: none;
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .desktop-search-wrapper i {
+            position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-sub);
+        }
+
+        .desktop-search-input {
+            width: 100%;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 8px 14px 8px 36px;
+            color: white;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .desktop-nav-links {
+            display: none;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .desktop-nav-link {
+            color: var(--text-sub);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .desktop-nav-link:hover {
+            color: var(--primary-blue);
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            position: relative;
+            min-width: 36px;
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .user-menu-btn {
+            background: #222;
+            border: 1px solid var(--card-border);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 34px;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: 0px;
+            right: 0px;
+            background-color: var(--theme-pink);
+            color: white;
+            font-size: 0.62rem;
+            font-weight: bold;
+            padding: 2px 5px;
+            border-radius: 10px;
+        }
+
+        /* --- Toast Notification Popup --- */
+        .toast-popup {
+            position: fixed;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: rgba(30, 30, 30, 0.98);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 1px solid var(--card-border);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-align: center;
+            z-index: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            width: 90vw;
+            max-width: 420px;
+            word-break: break-word;
+            pointer-events: none;
+        }
+
+        .toast-popup.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* --- Drawer Menu --- */
+        .drawer-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            z-index: 300;
+            backdrop-filter: blur(2px);
+        }
+
+        .drawer-menu {
+            position: fixed;
+            top: 0; right: -85vw;
+            width: 85vw;
+            max-width: 320px;
+            height: 100%;
+            background-color: var(--card-bg);
+            border-left: 1px solid var(--card-border);
+            z-index: 301;
+            transition: right 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .drawer-menu.open { right: 0; }
+
+        .drawer-header {
+            padding: 16px;
+            background-color: #121212;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .drawer-user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .drawer-avatar {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; color: white;
+            font-size: 1.1rem;
+        }
+
+        .drawer-list {
+            list-style: none;
+            padding: 8px 0;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .drawer-item {
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            border-bottom: 1px solid #222;
+            cursor: pointer;
+            min-height: 48px;
+        }
+
+        .drawer-item i {
+            width: 22px;
+            color: var(--primary-orange);
+            font-size: 1rem;
+        }
+
+        /* --- Search & Category Bars --- */
+        .search-container {
+            padding: 8px 12px;
+            background-color: #1A1A1A;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .search-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .search-wrapper i.search-icon {
+            position: absolute; left: 12px; color: var(--text-sub); font-size: 0.95rem;
+        }
+
+        .search-input {
+            width: 100%;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 10px 12px 10px 36px;
+            color: white; font-size: 0.85rem;
+            height: 40px;
+        }
+
+        .category-bar-wrapper {
+            background-color: #161616;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .category-scroll {
+            display: flex; gap: 8px; overflow-x: auto;
+            padding: 10px 14px; scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            max-width: 1200px; margin: 0 auto;
+        }
+
+        .category-scroll::-webkit-scrollbar { display: none; }
+
+        .cat-chip {
+            background-color: var(--card-bg); border: 1px solid var(--card-border);
+            color: var(--text-sub); padding: 6px 16px; border-radius: 20px;
+            font-size: 0.78rem; white-space: nowrap; cursor: pointer;
+            height: 34px; display: flex; align-items: center;
+            transition: background 0.2s;
+        }
+
+        .cat-chip.active { background-color: var(--theme-pink); color: white; border-color: var(--theme-pink); font-weight: bold; }
+
+        .sub-cat-bar-wrapper {
+            background-color: #121212;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .sub-cat-scroll {
+            display: flex; gap: 6px; overflow-x: auto;
+            padding: 8px 14px; scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            max-width: 1200px; margin: 0 auto;
+        }
+
+        .sub-cat-scroll::-webkit-scrollbar { display: none; }
+
+        .sub-chip {
+            background-color: #222; border: 1px solid #333;
+            color: var(--text-sub); padding: 5px 14px; border-radius: 14px;
+            font-size: 0.72rem; white-space: nowrap; cursor: pointer;
+            height: 30px; display: flex; align-items: center;
+        }
+
+        .sub-chip.active { background-color: var(--primary-blue); color: white; border-color: var(--primary-blue); }
+
+        /* --- Invest Tracker Bar --- */
+        .invest-tracker {
+            background: linear-gradient(90deg, #1A1A2E, #16213E);
+            padding: 12px 16px; border-bottom: 1px solid var(--card-border); display: none;
+        }
+
+        .tracker-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .progress-bar { width: 100%; height: 8px; background-color: #2A2A2A; border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary-blue), var(--accent-gold)); transition: width 0.3s ease; }
+
+        /* --- Layout Container --- */
+        .container { padding: 14px 10px; width: 100%; max-width: 1200px; margin: 0 auto; }
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+
+        /* --- Responsive Product Grid (2-col Mobile -> 3-col Tablet -> 4-col Desktop) --- */
+        .product-grid-responsive {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .product-grid-responsive {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .product-grid-responsive {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+        }
+
+        .shop-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .shop-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+        }
+
+        .shop-img-container {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            background-color: #2A2A2A;
+        }
+
+        .shop-img-container img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+
+        .sku-tag {
+            position: absolute;
+            top: 6px; left: 6px;
+            background: rgba(0,0,0,0.75);
+            color: var(--accent-gold);
+            font-size: 0.6rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .shop-body {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .shop-title {
+            font-size: 0.82rem;
+            color: #EEE;
+            height: 2.4em;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            line-height: 1.25;
+        }
+
+        .category-badge {
+            font-size: 0.68rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .btn-theme-add {
+            background-color: var(--theme-pink);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            min-height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s;
+        }
+
+        .btn-theme-add:hover {
+            opacity: 0.9;
+        }
+
+        .card-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+
+        .wallet-card {
+            background: linear-gradient(135deg, #1E1E1E, #2A2A2A);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        /* --- Modals (Desktop Centered / Mobile Bottom Sheet) --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.85); display: none;
+            justify-content: center; align-items: flex-end; z-index: 400;
+            backdrop-filter: blur(3px);
+        }
+
+        @media (min-width: 768px) {
+            .modal-overlay {
+                align-items: center;
+            }
+        }
+
+        .modal-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px 16px 0 0;
+            width: 100vw;
+            max-width: 520px;
+            padding: 22px 20px 30px 22px;
+            max-height: 85vh;
+            overflow-y: auto;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .modal-card {
+                border-radius: 16px;
+                padding: 24px;
+            }
+        }
+
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 0.78rem; color: var(--text-sub); margin-bottom: 6px; font-weight: 600; }
+        .form-group label span.req { color: var(--accent-red); }
+        .form-control {
+            width: 100%; background-color: #121212;
+            border: 1px solid var(--card-border); border-radius: 8px;
+            padding: 10px 12px; color: white; font-size: 0.9rem; height: 44px;
+        }
+
+        /* --- Policy Tabs Styling --- */
+        .policy-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--card-border);
+            scrollbar-width: none;
+        }
+
+        .policy-tabs::-webkit-scrollbar { display: none; }
+
+        .policy-btn {
+            background: #121212;
+            border: 1px solid var(--card-border);
+            color: var(--text-sub);
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .policy-btn.active {
+            background: var(--theme-pink);
+            color: white;
+            border-color: var(--theme-pink);
+            font-weight: bold;
+        }
+
+        .policy-text-content {
+            font-size: 0.82rem;
+            line-height: 1.6;
+            color: var(--text-sub);
+        }
+
+        .policy-text-content h4 {
+            color: white;
+            font-size: 0.95rem;
+            margin: 12px 0 6px 0;
+        }
+
+        .policy-text-content ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* --- Desktop Header & Mobile Navigation Media Queries --- */
+        @media (min-width: 768px) {
+            .desktop-search-wrapper { display: flex; }
+            .desktop-nav-links { display: flex; }
+            .search-container { display: none; } /* Hide mobile standalone search bar on desktop */
+            .bottom-nav { display: none !important; } /* Hide bottom nav bar on desktop */
+            .user-menu-btn { display: none; } /* Hide mobile menu trigger button on desktop */
+        }
+
+        /* --- Bottom Mobile Nav --- */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            background-color: #000; border-top: 1px solid var(--card-border);
+            display: flex; justify-content: space-around;
+            padding: 6px 0; z-index: 100; height: 58px;
+        }
+
+        .nav-btn {
+            background: none; border: none;
+            color: var(--text-sub);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 2px; font-size: 0.72rem; font-weight: 700;
+            cursor: pointer; width: 50%;
+        }
+
+        .nav-btn i { font-size: 1.2rem; }
+        .nav-btn.shop-btn.active { color: var(--theme-pink); }
+        .nav-btn.earn-btn.active { color: var(--primary-orange); }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Notification Popup -->
+    <div class="toast-popup" id="toast-popup"></div>
+
+    <!-- Responsive Header -->
+    <header>
+        <div class="header-container">
+            <div class="brand-title">
+                <span class="blue">UNLIMITED</span>&nbsp;<span class="orange">HUB</span>
+            </div>
+
+            <!-- Desktop Search Bar -->
+            <div class="desktop-search-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" class="desktop-search-input" placeholder="Search Kids Wear, Kurtis, Shoes, Gadgets...">
+            </div>
+
+            <!-- Desktop Links & Action Buttons -->
+            <div class="header-icons">
+                <div class="desktop-nav-links">
+                    <span class="desktop-nav-link" onclick="switchMode('shop')"><i class="fa-solid fa-store"></i> Shop</span>
+                    <span class="desktop-nav-link" onclick="switchMode('earn')"><i class="fa-solid fa-sack-dollar"></i> Earn Money</span>
+                    <span class="desktop-nav-link" onclick="openSection('wallet')"><i class="fa-solid fa-wallet"></i> Wallet</span>
+                    <span class="desktop-nav-link" onclick="openPoliciesModal()"><i class="fa-solid fa-shield-halved"></i> Policies</span>
+                </div>
+
+                <!-- Cart Button -->
+                <button class="icon-btn" onclick="toggleCartView()">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button class="user-menu-btn" onclick="openDrawer()">
+                    <i class="fa-solid fa-bars"></i> Menu
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Slide-Out Menu Drawer (Mobile) -->
+    <div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+    <div class="drawer-menu" id="drawer-menu">
+        <div class="drawer-header">
+            <div class="drawer-user-info">
+                <div class="drawer-avatar" id="drawer-avatar">G</div>
+                <div>
+                    <div style="font-size:0.9rem; font-weight:700;" id="drawer-username">Guest User</div>
+                    <div style="font-size:0.72rem; color:var(--text-sub);" id="drawer-phone">Not Logged In</div>
+                </div>
+            </div>
+            <button style="background:none; border:none; color:white; font-size:1.4rem; cursor:pointer;" onclick="closeDrawer()">&times;</button>
+        </div>
+        <ul class="drawer-list">
+            <li class="drawer-item" onclick="openSection('wallet')"><i class="fa-solid fa-wallet"></i> My Wallet & Withdrawal</li>
+            <li class="drawer-item" onclick="openSection('profile')"><i class="fa-solid fa-user"></i> Personal Information</li>
+            <li class="drawer-item" onclick="openSection('orders')"><i class="fa-solid fa-box-archive"></i> My Orders</li>
+            <li class="drawer-item" onclick="openSection('wishlist')"><i class="fa-solid fa-heart"></i> Wishlist</li>
+            <li class="drawer-item" onclick="openSection('address')"><i class="fa-solid fa-location-dot"></i> Saved Addresses</li>
+            <li class="drawer-item" onclick="openSection('refer')"><i class="fa-solid fa-gift"></i> Refer & Earn</li>
+            <li class="drawer-item" onclick="openSupplierRequestModal()"><i class="fa-solid fa-store"></i> Become a Supplier</li>
+            <li class="drawer-item" onclick="openPoliciesModal()"><i class="fa-solid fa-shield-halved"></i> Platform Policies</li>
+            <li class="drawer-item" onclick="openAuthModal()" id="drawer-login-btn"><i class="fa-solid fa-right-to-bracket"></i> Login / Register</li>
+        </ul>
+    </div>
+
+    <!-- Standalone Mobile Search Bar -->
+    <div class="search-container">
+        <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search Kids Wear, Kurtis, Shoes...">
+        </div>
+    </div>
+
+    <!-- Category Swiper -->
+    <div class="category-bar-wrapper">
+        <div class="category-scroll" id="cat-scroll-bar">
+            <div class="cat-chip active" onclick="selectCategory('ALL', this)">All Categories</div>
+        </div>
+    </div>
+
+    <!-- Subcategory Swiper -->
+    <div class="sub-cat-bar-wrapper">
+        <div class="sub-cat-scroll" id="subcat-scroll-bar" style="display:none;"></div>
+    </div>
+
+    <!-- Invest Tracker Bar -->
+    <div class="invest-tracker" id="invest-tracker">
+        <div class="tracker-container">
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:6px;">
+                <span>Invested Total: <strong id="current-invested">₹0</strong> / <span id="tracker-cap-display">₹5,000</span></span>
+                <span id="invest-limit-status" style="color: var(--accent-green);">Available</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- 1. SHOP MODE -->
+        <div id="view-shop" class="view-section active">
+            <div class="product-grid-responsive" id="main-product-grid"></div>
+        </div>
+
+        <!-- 2. EARN MONEY MODE -->
+        <div id="view-earn" class="view-section">
+            <div class="wallet-card">
+                <div style="font-size:0.8rem; color:var(--text-sub);">Investor Wallet Commission</div>
+                <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-green); margin:4px 0;" id="earn-wallet-balance">₹0.00</div>
+                <button class="btn-theme-add" style="background:var(--primary-blue); margin-top:8px; max-width:260px;" onclick="openSection('wallet')">
+                    <i class="fa-solid fa-wallet"></i> Manage Wallet & Withdraw
+                </button>
+            </div>
+            <div class="product-grid-responsive" id="earn-product-grid"></div>
+        </div>
+
+        <!-- 3. WALLET & WITHDRAWAL SECTION -->
+        <div id="view-wallet" class="view-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <span style="font-size:1.1rem; font-weight:700;">Wallet & Earnings</span>
+                <button style="background:none; border:none; color:var(--theme-pink); font-weight:bold; cursor:pointer;" onclick="switchMode('shop')">Close</button>
+            </div>
+
+            <div class="wallet-card">
+                <span style="font-size:0.8rem; color:var(--text-sub);">Available Balance</span>
+                <div style="font-size: 2rem; font-weight: 800; color: var(--accent-green); margin: 6px 0;" id="user-wallet-display">₹0.00</div>
+                <p style="font-size:0.75rem; color:var(--accent-gold); margin-bottom:14px;">
+                    <i class="fa-solid fa-shield-halved"></i> Withdrawals credited within 24 hours.
+                </p>
+                <button class="btn-theme-add" style="background:var(--accent-green); max-width:280px;" onclick="openWithdrawModal()">
+                    <i class="fa-solid fa-building-columns"></i> Withdraw to Bank Account
+                </button>
+            </div>
+        </div>
+
+        <!-- USER SECTIONS -->
+        <div id="view-profile" class="view-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <span style="font-size:1.1rem; font-weight:700;">Personal Information</span>
+                <button style="background:none; border:none; color:var(--theme-pink); font-weight:bold; cursor:pointer;" onclick="switchMode('shop')">Close</button>
+            </div>
+            <div class="card-box">
+                <div class="form-group"><label>Full Name</label><input type="text" class="form-control" id="profile-name" placeholder="Not Provided"></div>
+                <div class="form-group"><label>Mobile Number</label><input type="tel" class="form-control" id="profile-phone" readonly></div>
+                <div class="form-group"><label>Email Address (Optional)</label><input type="email" class="form-control" id="profile-email" placeholder="user@domain.com (Optional)"></div>
+                <button class="btn-theme-add" style="max-width:200px;" onclick="showToast('Profile Saved Successfully!')">Save Changes</button>
+            </div>
+        </div>
+
+        <div id="view-orders" class="view-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <span style="font-size:1.1rem; font-weight:700;">My Orders</span>
+                <button style="background:none; border:none; color:var(--theme-pink); font-weight:bold; cursor:pointer;" onclick="switchMode('shop')">Close</button>
+            </div>
+            <div id="orders-list-container"><p style="text-align:center; color:var(--text-sub); padding:30px;">No orders placed yet.</p></div>
+        </div>
+
+        <div id="view-cart" class="view-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span style="font-size:1.1rem; font-weight:700;">Shopping Bag</span>
+                <button style="background:none; border:none; color:var(--theme-pink); font-weight:bold; cursor:pointer;" onclick="switchMode('shop')">Close</button>
+            </div>
+            <div id="cart-items-container"></div>
+            <div id="cart-summary-box" style="display:none; margin-top: 14px; background:#1E1E1E; padding:16px; border-radius:10px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span>Product Price Total:</span>
+                    <strong id="cart-subtotal" style="color: white;">₹0</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span>Delivery Charges:</span>
+                    <strong id="cart-delivery-fee" style="color: var(--primary-orange);">₹0</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size:1.05rem; border-top:1px solid #333; padding-top:8px;">
+                    <span>Grand Total:</span>
+                    <strong id="cart-grand-total" style="color: var(--accent-green);">₹0</strong>
+                </div>
+                <button class="btn-theme-add" onclick="processCheckout()">Checkout Now</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PLATFORM POLICIES MODAL -->
+    <div class="modal-overlay" id="policies-modal">
+        <div class="modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span style="font-weight:800; color:var(--primary-blue); font-size:1rem;">Platform Policies</span>
+                <button style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;" onclick="closeModal('policies-modal')">&times;</button>
+            </div>
+            
+            <div class="policy-tabs">
+                <button class="policy-btn active" onclick="switchPolicyTab('privacy', this)">Privacy</button>
+                <button class="policy-btn" onclick="switchPolicyTab('shipping', this)">Shipping</button>
+                <button class="policy-btn" onclick="switchPolicyTab('returns', this)">Returns</button>
+                <button class="policy-btn" onclick="switchPolicyTab('earn', this)">Earn Money</button>
+                <button class="policy-btn" onclick="switchPolicyTab('seller', this)">Seller</button>
+            </div>
+
+            <div class="policy-text-content" id="policy-body">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- BANK WITHDRAWAL MODAL -->
+    <div class="modal-overlay" id="withdraw-modal">
+        <div class="modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span style="font-weight:800; color:var(--accent-green); font-size:1rem;">Withdraw to Bank Account</span>
+                <button style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;" onclick="closeModal('withdraw-modal')">&times;</button>
+            </div>
+            <div class="form-group"><label>Withdrawal Amount (₹) <span class="req">*</span></label><input type="number" class="form-control" id="wdraw-amount" placeholder="e.g. 500"></div>
+            <div class="form-group"><label>Account Holder Name <span class="req">*</span></label><input type="text" class="form-control" id="wdraw-name"></div>
+            <div class="form-group"><label>Bank Name <span class="req">*</span></label><input type="text" class="form-control" id="wdraw-bank"></div>
+            <div class="form-group"><label>Account Number <span class="req">*</span></label><input type="text" class="form-control" id="wdraw-acc"></div>
+            <div class="form-group"><label>IFSC Code <span class="req">*</span></label><input type="text" class="form-control" id="wdraw-ifsc"></div>
+            <button class="btn-theme-add" style="background:var(--accent-green);" onclick="submitWithdrawal()">Request Payout</button>
+        </div>
+    </div>
+
+    <!-- SUPPLIER REQUEST MODAL -->
+    <div class="modal-overlay" id="supplier-request-modal">
+        <div class="modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span style="font-weight:800; color:var(--theme-pink); font-size:1rem;">Become a Supplier</span>
+                <button style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;" onclick="closeModal('supplier-request-modal')">&times;</button>
+            </div>
+            <div class="form-group"><label>Shop Name <span class="req">*</span></label><input type="text" class="form-control" id="sreq-shop"></div>
+            <div class="form-group"><label>Owner Name <span class="req">*</span></label><input type="text" class="form-control" id="sreq-owner"></div>
+            <div class="form-group"><label>Mobile Number <span class="req">*</span></label><input type="tel" class="form-control" id="sreq-phone"></div>
+            <div class="form-group"><label>Category <span class="req">*</span></label>
+                <select class="form-control" id="sreq-cat">
+                    <option value="">Select Category</option>
+                    <option value="Kids Wear">Kids Wear</option>
+                    <option value="Women Fashion">Women Fashion</option>
+                    <option value="Men Fashion">Men Fashion</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Home & Kitchen">Home & Kitchen</option>
+                    <option value="Beauty & Health">Beauty & Health</option>
+                </select>
+            </div>
+            <button class="btn-theme-add" onclick="submitSupplierRequest()">Submit Request</button>
+        </div>
+    </div>
+
+    <!-- USER AUTH MODAL -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span style="font-weight:800; font-size:1rem;" id="auth-modal-title">Mobile Login</span>
+                <button style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;" onclick="closeModal('auth-modal')">&times;</button>
+            </div>
+            <div id="auth-step-phone">
+                <div class="form-group"><label>Mobile Number <span class="req">*</span></label><input type="tel" class="form-control" id="login-phone-input" placeholder="Enter 10-digit mobile"></div>
+                <button class="btn-theme-add" onclick="sendOTP()">Send OTP</button>
+            </div>
+            <div id="auth-step-otp" style="display:none; text-align:center;">
+                <p style="font-size:0.8rem; color:var(--text-sub); margin-bottom:10px;">Verification code sent to <span id="otp-phone-display" style="color:white; font-weight:bold;"></span></p>
+                <div style="display:flex; gap:8px; justify-content:center; margin:12px 0;">
+                    <input type="text" maxlength="1" style="width:40px; height:40px; text-align:center; background:#121212; border:1px solid var(--card-border); color:white; font-weight:bold;" value="4">
+                    <input type="text" maxlength="1" style="width:40px; height:40px; text-align:center; background:#121212; border:1px solid var(--card-border); color:white; font-weight:bold;" value="8">
+                    <input type="text" maxlength="1" style="width:40px; height:40px; text-align:center; background:#121212; border:1px solid var(--card-border); color:white; font-weight:bold;" value="2">
+                    <input type="text" maxlength="1" style="width:40px; height:40px; text-align:center; background:#121212; border:1px solid var(--card-border); color:white; font-weight:bold;" value="9">
+                </div>
+                <button class="btn-theme-add" onclick="verifyOTP()">Verify OTP</button>
+            </div>
+            <div id="auth-step-register" style="display:none;">
+                <div class="form-group"><label>Full Name <span class="req">*</span></label><input type="text" class="form-control" id="reg-fullname"></div>
+                <div class="form-group"><label>Delivery Address <span class="req">*</span></label><input type="text" class="form-control" id="reg-address"></div>
+                <button class="btn-theme-add" onclick="completeRegistration()">Complete & Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Mobile Nav -->
+    <nav class="bottom-nav">
+        <button class="nav-btn shop-btn active" id="btn-nav-shop" onclick="switchMode('shop')">
+            <i class="fa-solid fa-store"></i>
+            <span>SHOP</span>
+        </button>
+        <button class="nav-btn earn-btn" id="btn-nav-earn" onclick="switchMode('earn')">
+            <i class="fa-solid fa-sack-dollar"></i>
+            <span>EARN MONEY</span>
+        </button>
+    </nav>
+
+    <script>
+        const policyDocs = {
+            privacy: `
+                <h4>Privacy Policy</h4>
+                <p>UnlimitedHub respects your privacy. We collect mobile numbers for OTP authentication, full names, and delivery addresses for order processing.</p>
+                <h4>Data Usage & Security</h4>
+                <ul>
+                    <li>Mobile OTPs secure your account access without requiring passwords.</li>
+                    <li>Bank account details provided during withdrawal are strictly used for 24-hour payouts.</li>
+                    <li>We do not sell or trade user data to third-party advertisers.</li>
+                </ul>
+            `,
+            shipping: `
+                <h4>Shipping & Delivery Policy</h4>
+                <p>Orders are dispatched by registered suppliers within 24 to 48 hours of order confirmation.</p>
+                <ul>
+                    <li>Standard delivery timeline: 3 to 7 business days across India.</li>
+                    <li>Category-specific delivery fees are transparently displayed in your shopping bag.</li>
+                    <li>Track orders in real-time under Menu > My Orders.</li>
+                </ul>
+            `,
+            returns: `
+                <h4>7-Day Return & Refund Policy</h4>
+                <p>Items can be returned within 7 days of delivery if unused, unwashed, and with tags intact.</p>
+                <ul>
+                    <li>Mandatory quality check conducted upon return pickup.</li>
+                    <li>Approved refunds are credited directly to your UnlimitedHub Wallet within 24 hours.</li>
+                </ul>
+            `,
+            earn: `
+                <h4>Earn Money (Investor) Policy</h4>
+                <ul>
+                    <li><strong>1 Qty Limit:</strong> A user can invest in strictly 1 Qty per unique product ID.</li>
+                    <li><strong>FIFO Queue:</strong> Commissions are disbursed to investors in chronological order of their investment timestamp when sales occur.</li>
+                    <li><strong>Selection Cap:</strong> Total investment cannot exceed the admin-set cap (default ₹5,000).</li>
+                    <li><strong>Withdrawals:</strong> Earned commissions credit to wallet and can be paid to bank accounts within 24 hours.</li>
+                </ul>
+            `,
+            seller: `
+                <h4>Supplier & Seller Policy</h4>
+                <ul>
+                    <li><strong>0% Commission:</strong> UnlimitedHub charges zero selling fee from suppliers.</li>
+                    <li><strong>Auto SKU:</strong> Every product gets an unalterable SKU-HUB ID.</li>
+                    <li><strong>Direct Uploads:</strong> Photos must be uploaded directly from device storage/camera.</li>
+                </ul>
+            `
+        };
+
+        function openPoliciesModal() {
+            closeDrawer();
+            switchPolicyTab('privacy', document.querySelectorAll('.policy-btn')[0]);
+            document.getElementById('policies-modal').style.display = 'flex';
+        }
+
+        function switchPolicyTab(policyKey, btnElem) {
+            document.querySelectorAll('.policy-btn').forEach(b => b.classList.remove('active'));
+            if(btnElem) btnElem.classList.add('active');
+            document.getElementById('policy-body').innerHTML = policyDocs[policyKey] || policyDocs.privacy;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-popup');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        function getMaxSelectionCap() {
+            return parseInt(localStorage.getItem('admin_max_invest_limit')) || 5000;
+        }
+
+        function getCategoryRules(catName) {
+            const rules = JSON.parse(localStorage.getItem('category_config_rules')) || {};
+            return rules[catName] || { adminComm: 5, deliveryFee: 40, investorComm: 10 };
+        }
+
+        const categoriesTaxonomy = [
+            { id: "kw", name: "Kids Wear", subcats: ["Boys Wear", "Girls Wear", "Baby Wear (0-2 Yrs)", "Kids Footwear", "Kids Accessories", "Winter Wear", "Occasion Wear"] },
+            { id: "wf", name: "Women Fashion", subcats: ["Kurtis & Sets", "Sarees", "Western Dresses", "Ethnic Wear", "Lehengas"] },
+            { id: "mf", name: "Men Fashion", subcats: ["Casual Shirts", "T-Shirts", "Trousers & Jeans", "Ethnic Wear", "Footwear"] },
+            { id: "el", name: "Electronics", subcats: ["Smartwatches", "Earbuds & Headphones", "Mobile Accessories", "Speakers", "Power Banks"] },
+            { id: "hk", name: "Home & Kitchen", subcats: ["Kitchen Storage", "Bedding & Linen", "Cookware", "Home Decor", "Lighting"] },
+            { id: "bh", name: "Beauty & Health", subcats: ["Skincare", "Haircare", "Makeup", "Fragrances", "Personal Hygiene"] }
+        ];
+
+        let products = [];
+        let supplierRequests = JSON.parse(localStorage.getItem('supplier_requests')) || [];
+        let registeredUsersDatabase = [{ phone: "9876543210", name: "Badri Nagesh", email: "", address: "Plot 42, Visakhapatnam" }];
+
+        let investmentsRegistry = JSON.parse(localStorage.getItem('product_investments_registry')) || {};
+
+        let userInvestedIds = [], shoppingCart = [], orderHistory = [], currentUser = null, tempPhoneInput = "", userWalletEarnings = 0;
+
+        function loadAllProducts() {
+            let loadedSupplierProds = JSON.parse(localStorage.getItem('supplier_uploaded_products')) || [];
+            
+            let mockProds = [];
+            let idCounter = 1;
+            categoriesTaxonomy.forEach(cat => {
+                cat.subcats.forEach(sub => {
+                    for(let i = 1; i <= 3; i++) {
+                        const priceVal = 149 + (i * 65);
+                        mockProds.push({
+                            id: `SKU-HUB-${1000 + idCounter}`,
+                            name: `${cat.name} ${sub} #${i}`,
+                            category: cat.name, subcategory: sub,
+                            price: priceVal, mrp: priceVal * 2,
+                            stock: 12,
+                            img: `https://picsum.photos/300?random=${idCounter + 100}`
+                        });
+                        idCounter++;
+                    }
+                });
+            });
+
+            products = [...loadedSupplierProds, ...mockProds];
+        }
+
+        function renderCategoryChips() {
+            const container = document.getElementById('cat-scroll-bar');
+            container.innerHTML = `<div class="cat-chip active" onclick="selectCategory('ALL', this)">All Categories</div>`;
+            categoriesTaxonomy.forEach(cat => {
+                container.innerHTML += `<div class="cat-chip" onclick="selectCategory('${cat.name}', this)">${cat.name}</div>`;
+            });
+        }
+
+        function selectCategory(catName, chipElem) {
+            document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+            chipElem.classList.add('active');
+            const subBar = document.getElementById('subcat-scroll-bar');
+
+            if(catName === 'ALL') {
+                subBar.style.display = 'none';
+                renderRandomAllProducts();
+            } else {
+                const selectedCatObj = categoriesTaxonomy.find(c => c.name === catName);
+                if(selectedCatObj) {
+                    subBar.style.display = 'flex';
+                    subBar.innerHTML = `<div class="sub-chip active" onclick="filterBySubcategory('${catName}', 'ALL', this)">All ${catName}</div>`;
+                    selectedCatObj.subcats.forEach(sub => {
+                        subBar.innerHTML += `<div class="sub-chip" onclick="filterBySubcategory('${catName}', '${sub}', this)">${sub}</div>`;
+                    });
+                    filterBySubcategory(catName, 'ALL', document.querySelectorAll('.sub-chip')[0]);
+                }
+            }
+        }
+
+        function filterBySubcategory(catName, subName, subChipElem) {
+            document.querySelectorAll('.sub-chip').forEach(s => s.classList.remove('active'));
+            if(subChipElem) subChipElem.classList.add('active');
+            let filtered = products.filter(p => p.category === catName);
+            if(subName !== 'ALL') filtered = filtered.filter(p => p.subcategory === subName);
+            renderShopGrid(filtered);
+        }
+
+        function renderRandomAllProducts() {
+            let shuffled = [...products].sort(() => 0.5 - Math.random()).slice(0, 30);
+            renderShopGrid(shuffled);
+        }
+
+        function renderShopGrid(itemsToRender = products) {
+            const grid = document.getElementById('main-product-grid');
+            grid.innerHTML = '';
+            itemsToRender.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'shop-card';
+                card.innerHTML = `
+                    <div class="shop-img-container">
+                        <img src="${p.img}" alt="${p.name}">
+                    </div>
+                    <div class="shop-body">
+                        <div class="shop-title">${p.name}</div>
+                        <div style="font-weight:800; font-size:0.95rem; margin-top:auto;">₹${p.price}</div>
+                        <button class="btn-theme-add" onclick="buyAddToCart('${p.id}')">Add to Bag</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderEarnGrid() {
+            const grid = document.getElementById('earn-product-grid');
+            grid.innerHTML = '';
+            
+            const maxCap = getMaxSelectionCap();
+            document.getElementById('tracker-cap-display').innerText = `₹${maxCap.toLocaleString('en-IN')}`;
+
+            let availableCount = 0;
+
+            products.forEach(p => {
+                const pStock = p.stock || 12;
+                const existingQueue = investmentsRegistry[p.id] || [];
+                const isFullyInvested = existingQueue.length >= pStock;
+                const userInvested = currentUser ? existingQueue.some(i => i.phone === currentUser.phone) : false;
+
+                if (!isFullyInvested || userInvested) {
+                    availableCount++;
+                    const catRules = getCategoryRules(p.category);
+                    const estCommission = Math.round((p.price * catRules.investorComm) / 100);
+
+                    const card = document.createElement('div');
+                    card.className = 'shop-card';
+                    card.innerHTML = `
+                        <div class="shop-img-container">
+                            <img src="${p.img}" alt="${p.name}">
+                        </div>
+                        <div class="shop-body">
+                            <div class="category-badge">${p.category}</div>
+                            <div class="shop-title">${p.name}</div>
+                            <div style="font-size:0.72rem; color:var(--accent-gold); font-weight:700;">Earn ₹${estCommission} (${catRules.investorComm}%)</div>
+                            <div style="font-weight:800; font-size:0.9rem; margin-bottom:4px;">₹${p.price}</div>
+                            <button class="btn-theme-add" style="background:${userInvested ? 'var(--accent-green)' : 'var(--primary-orange)'}" onclick="toggleInvest('${p.id}')">
+                                ${userInvested ? 'Invested (Tap Remove)' : 'Add to Invest'}
+                            </button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                }
+            });
+
+            if (availableCount === 0) {
+                grid.innerHTML = `<p style="grid-column: span 2; text-align:center; color:var(--text-sub); padding:40px 10px;">No investment slots available right now.</p>`;
+            }
+
+            updateInvestTracker();
+        }
+
+        function calculateInvestedTotal() {
+            if(!currentUser) return 0;
+            let total = 0;
+            for(let prodId in investmentsRegistry) {
+                const itemArr = investmentsRegistry[prodId] || [];
+                if(itemArr.some(i => i.phone === currentUser.phone)) {
+                    const prod = products.find(p => p.id === prodId);
+                    if(prod) total += prod.price;
+                }
+            }
+            return total;
+        }
+
+        function updateInvestTracker() {
+            const maxCap = getMaxSelectionCap();
+            const total = calculateInvestedTotal();
+            const percentage = Math.min((total / maxCap) * 100, 100);
+            const remaining = maxCap - total;
+
+            document.getElementById('current-invested').innerText = `₹${total}`;
+            document.getElementById('progress-fill').style.width = `${percentage}%`;
+
+            const statusElem = document.getElementById('invest-limit-status');
+            statusElem.innerText = `₹${remaining >= 0 ? remaining : 0} Available`;
+            statusElem.style.color = remaining <= 0 ? 'var(--accent-red)' : 'var(--accent-green)';
+        }
+
+        function toggleInvest(prodId) {
+            if(!currentUser) {
+                openAuthModal();
+                return showToast('Please Login first to Invest!');
+            }
+
+            const maxCap = getMaxSelectionCap();
+            const prod = products.find(p => p.id === prodId);
+            const pStock = prod.stock || 12;
+
+            if(!investmentsRegistry[prodId]) investmentsRegistry[prodId] = [];
+
+            const userIndex = investmentsRegistry[prodId].findIndex(i => i.phone === currentUser.phone);
+
+            if(userIndex > -1) {
+                investmentsRegistry[prodId].splice(userIndex, 1);
+                showToast(`Removed ${prod.name} from Invest!`);
+            } else {
+                if(investmentsRegistry[prodId].length >= pStock) {
+                    return showToast(`Max limit reached for this item!`);
+                }
+
+                const currentTotal = calculateInvestedTotal();
+                if (currentTotal + prod.price > maxCap) {
+                    return showToast(`Selection exceeds max cap limit of ₹${maxCap.toLocaleString('en-IN')}!`);
+                }
+
+                investmentsRegistry[prodId].push({
+                    phone: currentUser.phone,
+                    name: currentUser.name,
+                    timestamp: Date.now()
+                });
+
+                showToast(`Invested 1 Qty in ${prod.name}! Queue #${investmentsRegistry[prodId].length}`);
+            }
+
+            localStorage.setItem('product_investments_registry', JSON.stringify(investmentsRegistry));
+            renderEarnGrid();
+        }
+
+        function processCheckout() {
+            if(!currentUser) { openAuthModal(); return; }
+
+            let grandTotal = shoppingCart.reduce((sum, i) => {
+                const rules = getCategoryRules(i.category);
+                return sum + i.price + rules.deliveryFee;
+            }, 0);
+
+            shoppingCart.forEach(p => {
+                const queue = investmentsRegistry[p.id] || [];
+                
+                if(queue.length > 0) {
+                    queue.sort((a, b) => a.timestamp - b.timestamp);
+                    const earliestInvestor = queue.shift();
+
+                    const rules = getCategoryRules(p.category);
+                    const commAmount = Math.round((p.price * rules.investorComm) / 100);
+
+                    if(currentUser && earliestInvestor.phone === currentUser.phone) {
+                        userWalletEarnings += commAmount;
+                        showToast(`Commission ₹${commAmount} earned for ${p.name}!`);
+                    }
+                }
+            });
+
+            localStorage.setItem('product_investments_registry', JSON.stringify(investmentsRegistry));
+
+            orderHistory.unshift({ 
+                id: Math.floor(100000 + Math.random()*900000), 
+                itemsName: shoppingCart.map(i => i.name).join(', '), 
+                total: grandTotal, 
+                status: 'Order Placed' 
+            });
+
+            shoppingCart = [];
+            updateCartUI();
+            updateWalletUI();
+            openSection('orders');
+        }
+
+        function updateWalletUI() {
+            document.getElementById('user-wallet-display').innerText = `₹${userWalletEarnings}.00`;
+            document.getElementById('earn-wallet-balance').innerText = `₹${userWalletEarnings}.00`;
+        }
+
+        function openWithdrawModal() {
+            if(userWalletEarnings <= 0) return showToast('No withdrawable balance available in wallet!');
+            document.getElementById('wdraw-amount').value = userWalletEarnings;
+            document.getElementById('withdraw-modal').style.display = 'flex';
+        }
+
+        function submitWithdrawal() {
+            const amt = parseInt(document.getElementById('wdraw-amount').value);
+            const name = document.getElementById('wdraw-name').value;
+            const bank = document.getElementById('wdraw-bank').value;
+            const acc = document.getElementById('wdraw-acc').value;
+            const ifsc = document.getElementById('wdraw-ifsc').value;
+
+            if(!amt || amt <= 0 || amt > userWalletEarnings) return showToast('Invalid withdrawal amount!');
+            if(!name || !bank || !acc || !ifsc) return showToast('Fill in all bank account details!');
+
+            userWalletEarnings -= amt;
+            updateWalletUI();
+            closeModal('withdraw-modal');
+
+            showToast(`Payout Requested: ₹${amt} will be credited to ${bank} within 24 hours.`);
+        }
+
+        function openSupplierRequestModal() { closeDrawer(); document.getElementById('supplier-request-modal').style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function submitSupplierRequest() {
+            const shop = document.getElementById('sreq-shop').value, owner = document.getElementById('sreq-owner').value, phone = document.getElementById('sreq-phone').value, cat = document.getElementById('sreq-cat').value;
+            if(!shop || !owner || !phone || !cat) return showToast('Please fill all mandatory details (*)!');
+            supplierRequests.push({ id: Date.now(), shop, owner, phone, cat, status: 'PENDING' });
+            localStorage.setItem('supplier_requests', JSON.stringify(supplierRequests));
+            showToast('Supplier request submitted successfully!'); 
+            closeModal('supplier-request-modal');
+        }
+
+        function openAuthModal() { closeDrawer(); document.getElementById('auth-modal-title').innerText = "Mobile Login"; document.getElementById('auth-step-phone').style.display = 'block'; document.getElementById('auth-step-otp').style.display = 'none'; document.getElementById('auth-step-register').style.display = 'none'; document.getElementById('auth-modal').style.display = 'flex'; }
+        function sendOTP() { const p = document.getElementById('login-phone-input').value.trim(); if(!p || p.length < 10) return showToast('Enter valid 10-digit mobile number'); tempPhoneInput = p.slice(-10); document.getElementById('otp-phone-display').innerText = "+91 " + tempPhoneInput; document.getElementById('auth-step-phone').style.display = 'none'; document.getElementById('auth-step-otp').style.display = 'block'; }
+        function verifyOTP() { const existing = registeredUsersDatabase.find(u => u.phone === tempPhoneInput); if(existing) { loginUser(existing); showToast(`Logged in as ${existing.name}`); closeModal('auth-modal'); } else { document.getElementById('auth-step-otp').style.display = 'none'; document.getElementById('auth-step-register').style.display = 'block'; } }
+        function completeRegistration() { const name = document.getElementById('reg-fullname').value, address = document.getElementById('reg-address').value; if(!name || !address) return showToast('Full Name and Delivery Address are mandatory'); const u = { phone: tempPhoneInput, name, address }; registeredUsersDatabase.push(u); loginUser(u); closeModal('auth-modal'); showToast(`Registration complete!`); }
+        
+        function loginUser(u) {
+            currentUser = u;
+            document.getElementById('drawer-username').innerText = u.name;
+            document.getElementById('drawer-phone').innerText = "+91 " + u.phone;
+            document.getElementById('drawer-avatar').innerText = u.name.charAt(0);
+            document.getElementById('profile-name').value = u.name;
+            document.getElementById('profile-phone').value = "+91 " + u.phone;
+            document.getElementById('address-display-title').innerText = u.name + "'s Address";
+            document.getElementById('address-display-text').innerText = u.address;
+            document.getElementById('drawer-login-btn').style.display = 'none';
+        }
+
+        function openDrawer() { document.getElementById('drawer-overlay').style.display = 'block'; document.getElementById('drawer-menu').classList.add('open'); }
+        function closeDrawer() { document.getElementById('drawer-overlay').style.display = 'none'; document.getElementById('drawer-menu').classList.remove('open'); }
+        function openSection(secId) { closeDrawer(); document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active')); document.getElementById(`view-${secId}`).classList.add('active'); if(secId === 'orders') renderOrdersList(); }
+
+        function buyAddToCart(pId) { shoppingCart.push(products.find(p => p.id === pId)); updateCartUI(); showToast('Item added to Bag!'); }
+        function updateCartUI() {
+            document.getElementById('cart-badge').innerText = shoppingCart.length;
+            const c = document.getElementById('cart-items-container'), s = document.getElementById('cart-summary-box');
+            c.innerHTML = '';
+            if(!shoppingCart.length) { c.innerHTML = '<p style="text-align:center; color:var(--text-sub); padding:30px;">Cart empty.</p>'; s.style.display = 'none'; return; }
+            s.style.display = 'block';
+            
+            let prodTotal = 0;
+            let deliveryTotal = 0;
+
+            shoppingCart.forEach(p => { 
+                const catRules = getCategoryRules(p.category);
+                prodTotal += p.price;
+                deliveryTotal += catRules.deliveryFee;
+
+                c.innerHTML += `
+                    <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #222;">
+                        <div>
+                            <div style="font-weight:600; font-size:0.85rem;">${p.name}</div>
+                            <div style="font-size:0.7rem; color:var(--text-sub);">Delivery: ₹${catRules.deliveryFee}</div>
+                        </div>
+                        <strong>₹${p.price}</strong>
+                    </div>
+                `; 
+            });
+
+            document.getElementById('cart-subtotal').innerText = `₹${prodTotal}`;
+            document.getElementById('cart-delivery-fee').innerText = `₹${deliveryTotal}`;
+            document.getElementById('cart-grand-total').innerText = `₹${prodTotal + deliveryTotal}`;
+            updateWalletUI();
+        }
+
+        function renderOrdersList() {
+            const c = document.getElementById('orders-list-container');
+            if(!orderHistory.length) return;
+            c.innerHTML = '';
+            orderHistory.forEach(o => {
+                c.innerHTML += `<div style="background:#1E1E1E; border:1px solid #2C2C2C; padding:12px; border-radius:8px; margin-bottom:10px;"><div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-sub);"><span>Order #${o.id}</span><span style="color:var(--accent-green); font-weight:bold;">${o.status}</span></div><div style="font-size:0.85rem; font-weight:600; margin-top:4px;">${o.itemsName}</div><div style="font-size:0.8rem; margin-top:4px;">Total Paid: ₹${o.total}</div></div>`;
+            });
+        }
+
+        function switchMode(m) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            const t = document.getElementById('invest-tracker');
+            if(m === 'shop') {
+                document.getElementById('view-shop').classList.add('active');
+                document.getElementById('btn-nav-shop').classList.add('active');
+                t.style.display = 'none';
+            } else {
+                document.getElementById('view-earn').classList.add('active');
+                document.getElementById('btn-nav-earn').classList.add('active');
+                t.style.display = 'block';
+                renderEarnGrid();
+            }
+        }
+
+        function toggleCartView() {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('view-cart').classList.add('active');
+        }
+
+        // Init
+        loadAllProducts();
+        renderCategoryChips();
+        renderRandomAllProducts();
+        renderEarnGrid();
+        updateWalletUI();
+    </script>
+</body>
+</html>
