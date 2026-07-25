@@ -53,12 +53,12 @@
             top: 0;
             z-index: 100;
             border-bottom: 1px solid var(--card-border);
-            height: 60px;
+            min-height: 60px;
         }
 
         .header-container {
             width: 100%;
-            max-width: 1200px;
+            max-width: 1300px;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -73,6 +73,7 @@
             align-items: center;
             letter-spacing: 0.5px;
             white-space: nowrap;
+            cursor: pointer;
         }
 
         .brand-title span.blue { color: var(--primary-blue); }
@@ -82,7 +83,7 @@
         .desktop-search-wrapper {
             display: none;
             flex: 1;
-            max-width: 500px;
+            max-width: 380px;
             position: relative;
         }
 
@@ -107,19 +108,25 @@
             gap: 12px;
         }
 
+        /* Full Desktop Nav Bar Links */
         .desktop-nav-links {
             display: none;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
+            flex-wrap: wrap;
         }
 
         .desktop-nav-link {
             color: var(--text-sub);
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 600;
             text-decoration: none;
             cursor: pointer;
             transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
         }
 
         .desktop-nav-link:hover {
@@ -367,7 +374,7 @@
         .view-section { display: none; }
         .view-section.active { display: block; }
 
-        /* --- Responsive Product Grid (2-col Mobile -> 3-col Tablet -> 4-col Desktop) --- */
+        /* --- Responsive Product Grid --- */
         .product-grid-responsive {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -416,17 +423,6 @@
             top: 0; left: 0;
             width: 100%; height: 100%;
             object-fit: cover;
-        }
-
-        .sku-tag {
-            position: absolute;
-            top: 6px; left: 6px;
-            background: rgba(0,0,0,0.75);
-            color: var(--accent-gold);
-            font-size: 0.6rem;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: 700;
         }
 
         .shop-body {
@@ -493,7 +489,7 @@
             margin-bottom: 16px;
         }
 
-        /* --- Modals (Desktop Centered / Mobile Bottom Sheet) --- */
+        /* --- Modals --- */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             background: rgba(0, 0, 0, 0.85); display: none;
@@ -583,13 +579,13 @@
             margin-bottom: 10px;
         }
 
-        /* --- Desktop Header & Mobile Navigation Media Queries --- */
-        @media (min-width: 768px) {
+        /* --- Desktop Header Navigation Breakpoints --- */
+        @media (min-width: 850px) {
             .desktop-search-wrapper { display: flex; }
             .desktop-nav-links { display: flex; }
-            .search-container { display: none; } /* Hide mobile standalone search bar on desktop */
-            .bottom-nav { display: none !important; } /* Hide bottom nav bar on desktop */
-            .user-menu-btn { display: none; } /* Hide mobile menu trigger button on desktop */
+            .search-container { display: none; }
+            .bottom-nav { display: none !important; }
+            .user-menu-btn { display: none; }
         }
 
         /* --- Bottom Mobile Nav --- */
@@ -619,10 +615,10 @@
     <!-- Toast Notification Popup -->
     <div class="toast-popup" id="toast-popup"></div>
 
-    <!-- Responsive Header -->
+    <!-- Responsive Header Bar -->
     <header>
         <div class="header-container">
-            <div class="brand-title">
+            <div class="brand-title" onclick="switchMode('shop')">
                 <span class="blue">UNLIMITED</span>&nbsp;<span class="orange">HUB</span>
             </div>
 
@@ -632,13 +628,19 @@
                 <input type="text" class="desktop-search-input" placeholder="Search Kids Wear, Kurtis, Shoes, Gadgets...">
             </div>
 
-            <!-- Desktop Links & Action Buttons -->
+            <!-- Desktop Header Menu Links -->
             <div class="header-icons">
                 <div class="desktop-nav-links">
                     <span class="desktop-nav-link" onclick="switchMode('shop')"><i class="fa-solid fa-store"></i> Shop</span>
                     <span class="desktop-nav-link" onclick="switchMode('earn')"><i class="fa-solid fa-sack-dollar"></i> Earn Money</span>
                     <span class="desktop-nav-link" onclick="openSection('wallet')"><i class="fa-solid fa-wallet"></i> Wallet</span>
+                    <span class="desktop-nav-link" onclick="openSection('orders')"><i class="fa-solid fa-box-archive"></i> Orders</span>
+                    <span class="desktop-nav-link" onclick="openSection('wishlist')"><i class="fa-solid fa-heart"></i> Wishlist</span>
+                    <span class="desktop-nav-link" onclick="openSection('address')"><i class="fa-solid fa-location-dot"></i> Addresses</span>
+                    <span class="desktop-nav-link" onclick="openSection('refer')"><i class="fa-solid fa-gift"></i> Refer & Earn</span>
+                    <span class="desktop-nav-link" onclick="openSupplierRequestModal()"><i class="fa-solid fa-store"></i> Supplier</span>
                     <span class="desktop-nav-link" onclick="openPoliciesModal()"><i class="fa-solid fa-shield-halved"></i> Policies</span>
+                    <span class="desktop-nav-link" onclick="openSection('profile')" id="desktop-profile-link"><i class="fa-solid fa-user"></i> Account</span>
                 </div>
 
                 <!-- Cart Button -->
@@ -647,7 +649,7 @@
                     <span class="cart-badge" id="cart-badge">0</span>
                 </button>
 
-                <!-- Mobile Menu Button -->
+                <!-- Mobile Drawer Toggle Button -->
                 <button class="user-menu-btn" onclick="openDrawer()">
                     <i class="fa-solid fa-bars"></i> Menu
                 </button>
@@ -681,7 +683,7 @@
         </ul>
     </div>
 
-    <!-- Standalone Mobile Search Bar -->
+    <!-- Mobile Search Bar -->
     <div class="search-container">
         <div class="search-wrapper">
             <i class="fa-solid fa-magnifying-glass search-icon"></i>
@@ -689,14 +691,14 @@
         </div>
     </div>
 
-    <!-- Category Swiper -->
+    <!-- Category Navigation -->
     <div class="category-bar-wrapper">
         <div class="category-scroll" id="cat-scroll-bar">
             <div class="cat-chip active" onclick="selectCategory('ALL', this)">All Categories</div>
         </div>
     </div>
 
-    <!-- Subcategory Swiper -->
+    <!-- Subcategory Navigation -->
     <div class="sub-cat-bar-wrapper">
         <div class="sub-cat-scroll" id="subcat-scroll-bar" style="display:none;"></div>
     </div>
@@ -773,6 +775,38 @@
             <div id="orders-list-container"><p style="text-align:center; color:var(--text-sub); padding:30px;">No orders placed yet.</p></div>
         </div>
 
+        <div id="view-wishlist" class="view-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <span style="font-size:1.1rem; font-weight:700;">My Wishlist</span>
+                <button style="background:none; border:none; color:var(--theme-pink); font-weight:bold; cursor:pointer;" onclick="switchMode('shop')">Close</button>
+            </div>
+            <p style="text-align:center; color:var(--text-sub); padding:30px;">No items saved in wishlist.</p>
+        </div>
+
+        <div id="view-address" class="view-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <span style="font-size:1.1rem; font-weight:700;">Saved Delivery Addresses</span>
+                <button style="background:none; border:none; color:var(--theme-pink); font-weight:bold; cursor:pointer;" onclick="switchMode('shop')">Close</button>
+            </div>
+            <div class="card-box">
+                <div style="font-weight:700; font-size:0.95rem;" id="address-display-title">Primary Address</div>
+                <div style="font-size:0.82rem; color:var(--text-sub); margin:6px 0 12px 0;" id="address-display-text">No address saved yet.</div>
+            </div>
+        </div>
+
+        <div id="view-refer" class="view-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <span style="font-size:1.1rem; font-weight:700;">Refer & Earn</span>
+                <button style="background:none; border:none; color:var(--theme-pink); font-weight:bold; cursor:pointer;" onclick="switchMode('shop')">Close</button>
+            </div>
+            <div class="card-box" style="text-align:center; max-width:500px; margin:0 auto;">
+                <i class="fa-solid fa-gift" style="font-size:2.5rem; color:var(--accent-gold); margin-bottom:12px;"></i>
+                <div style="font-size:1.1rem; font-weight:800; margin-bottom:6px;">Earn ₹100 per Referral</div>
+                <p style="font-size:0.82rem; color:var(--text-sub); margin-bottom:16px;">Invite friends to shop or invest on UnlimitedHub!</p>
+                <button class="btn-theme-add" style="max-width:220px; margin:0 auto;" onclick="navigator.clipboard.writeText('https://unlimitedhub.com/ref/HUB9921'); showToast('Referral Link Copied!');">Copy Link</button>
+            </div>
+        </div>
+
         <div id="view-cart" class="view-section">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                 <span style="font-size:1.1rem; font-weight:700;">Shopping Bag</span>
@@ -815,7 +849,7 @@
             </div>
 
             <div class="policy-text-content" id="policy-body">
-                <!-- Loaded dynamically -->
+                <!-- Dynamic text content -->
             </div>
         </div>
     </div>
@@ -890,7 +924,7 @@
         </div>
     </div>
 
-    <!-- Bottom Mobile Nav -->
+    <!-- Mobile Bottom Navigation -->
     <nav class="bottom-nav">
         <button class="nav-btn shop-btn active" id="btn-nav-shop" onclick="switchMode('shop')">
             <i class="fa-solid fa-store"></i>
@@ -1034,11 +1068,12 @@
             const subBar = document.getElementById('subcat-scroll-bar');
 
             if(catName === 'ALL') {
-                subBar.style.display = 'none';
+                subBar.parentElement.style.display = 'none';
                 renderRandomAllProducts();
             } else {
                 const selectedCatObj = categoriesTaxonomy.find(c => c.name === catName);
                 if(selectedCatObj) {
+                    subBar.parentElement.style.display = 'block';
                     subBar.style.display = 'flex';
                     subBar.innerHTML = `<div class="sub-chip active" onclick="filterBySubcategory('${catName}', 'ALL', this)">All ${catName}</div>`;
                     selectedCatObj.subcats.forEach(sub => {
@@ -1123,7 +1158,7 @@
             });
 
             if (availableCount === 0) {
-                grid.innerHTML = `<p style="grid-column: span 2; text-align:center; color:var(--text-sub); padding:40px 10px;">No investment slots available right now.</p>`;
+                grid.innerHTML = `<p style="grid-column: span 4; text-align:center; color:var(--text-sub); padding:40px 10px;">No investment slots available right now.</p>`;
             }
 
             updateInvestTracker();
@@ -1291,11 +1326,19 @@
             document.getElementById('address-display-title').innerText = u.name + "'s Address";
             document.getElementById('address-display-text').innerText = u.address;
             document.getElementById('drawer-login-btn').style.display = 'none';
+            document.getElementById('desktop-profile-link').innerHTML = `<i class="fa-solid fa-user-check"></i> ${u.name.split(' ')[0]}`;
         }
 
         function openDrawer() { document.getElementById('drawer-overlay').style.display = 'block'; document.getElementById('drawer-menu').classList.add('open'); }
         function closeDrawer() { document.getElementById('drawer-overlay').style.display = 'none'; document.getElementById('drawer-menu').classList.remove('open'); }
-        function openSection(secId) { closeDrawer(); document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active')); document.getElementById(`view-${secId}`).classList.add('active'); if(secId === 'orders') renderOrdersList(); }
+        
+        function openSection(secId) { 
+            closeDrawer(); 
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active')); 
+            const targetSec = document.getElementById(`view-${secId}`);
+            if(targetSec) targetSec.classList.add('active'); 
+            if(secId === 'orders') renderOrdersList(); 
+        }
 
         function buyAddToCart(pId) { shoppingCart.push(products.find(p => p.id === pId)); updateCartUI(); showToast('Item added to Bag!'); }
         function updateCartUI() {
@@ -1341,15 +1384,12 @@
 
         function switchMode(m) {
             document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             const t = document.getElementById('invest-tracker');
             if(m === 'shop') {
                 document.getElementById('view-shop').classList.add('active');
-                document.getElementById('btn-nav-shop').classList.add('active');
                 t.style.display = 'none';
             } else {
                 document.getElementById('view-earn').classList.add('active');
-                document.getElementById('btn-nav-earn').classList.add('active');
                 t.style.display = 'block';
                 renderEarnGrid();
             }
@@ -1360,7 +1400,7 @@
             document.getElementById('view-cart').classList.add('active');
         }
 
-        // Init
+        // Init Engine
         loadAllProducts();
         renderCategoryChips();
         renderRandomAllProducts();
